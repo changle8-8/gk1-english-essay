@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新高考一卷英语小作文 · 交互学习应用</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ===== header ===== */
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:26px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:640px}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ===== nav ===== */
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:13px 15px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500;transition:.18s;position:relative}
+.tab:hover{color:var(--indigo)}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+.badge{position:absolute;top:5px;right:3px;background:var(--no);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+
+main{padding:26px 0 70px}
+.section{display:none;animation:fade .3s ease}
+.section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 .bar{width:4px;height:20px;border-radius:3px;background:linear-gradient(var(--indigo),var(--violet));flex:none}
+.card h3{font-size:15px;margin:18px 0 8px;color:var(--indigo)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:13px}
+.hl{background:linear-gradient(transparent 62%,#ffe08a 62%);font-weight:600}
+.en{font-family:"Segoe UI",Arial,sans-serif}
+.chip{display:inline-block;background:#eef2ff;color:var(--indigo);border-radius:7px;padding:1px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.r{background:var(--nobg);color:var(--no)}
+
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.goal{background:linear-gradient(135deg,#f7f7ff,#eef4ff);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal .n{font-size:12px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.goal p{margin-top:5px;font-size:14px}
+.quote{border-left:4px solid var(--amber);background:var(--amberbg);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic;color:#7c5b12;font-size:14px}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.vcard{perspective:800px;height:132px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.vfront{background:linear-gradient(135deg,#ffffff,#f6f4ff)}
+.vfront .w{font-size:19px;font-weight:700;color:var(--ink)}
+.vfront .ph{font-size:12px;color:var(--sub);margin-top:2px}
+.vfront .hint{font-size:11px;color:#a3a8bb;margin-top:8px}
+.vback{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;transform:rotateY(180deg)}
+.vback .pos{font-size:11px;opacity:.85}
+.vback .cn{font-size:14px;font-weight:600;margin-top:3px;line-height:1.4}
+.vback .fm{font-size:11px;opacity:.9;margin-top:7px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f7f8ff;color:var(--indigo);font-weight:700;font-size:13px}
+tr:nth-child(even) td{background:#fbfcff}
+
+.pattern{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:linear-gradient(135deg,#fff,#f8faff)}
+.pattern .sen{font-size:15px;font-weight:600;color:var(--ink)}
+.pattern .cn{font-size:13px;color:var(--sub);margin-top:4px}
+.pattern .pt{font-size:12px;color:var(--violet);margin-top:8px;background:#f3f0ff;display:inline-block;padding:2px 9px;border-radius:6px}
+
+.gram{border-left:3px solid var(--violet);padding:2px 0 2px 15px;margin:14px 0}
+.gram .t{font-weight:700;color:var(--violet);font-size:15px}
+.gram .d{font-size:14px;margin:5px 0}
+.tipbar{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13px;color:#7c5b12;margin-top:12px}
+
+/* text */
+.para{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.para .en{font-size:14.5px}
+.para .cn{font-size:13px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.para .idx{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-right:7px}
+.showcn{font-size:12px;color:var(--indigo);background:#eef2ff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.showcn:hover{background:#e0e7ff}
+.para .cn.hide{display:none}
+.letter{background:#fffdf7;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.9}
+.letter .lbl{color:var(--amber);font-weight:700;font-size:12px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qstat{font-size:13px;color:var(--sub)}
+.qstat b{color:var(--indigo);font-size:15px}
+.mod{font-size:13px;font-weight:700;color:var(--violet);margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #ede9fe;display:flex;align-items:center;gap:8px}
+.mod .mk{background:var(--violet);color:#fff;font-size:11px;padding:1px 8px;border-radius:6px}
+.q{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:#fff;transition:.2s}
+.q.right{border-color:#a7f3d0;background:linear-gradient(135deg,#fff,#f0fdf8)}
+.q.wrong{border-color:#fecdd3;background:linear-gradient(135deg,#fff,#fff5f6)}
+.q .qt{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.q .qt .no{display:inline-block;min-width:22px;height:22px;background:#eef2ff;color:var(--indigo);border-radius:6px;font-size:12px;line-height:22px;text-align:center;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;border:1px solid var(--line);background:#fafbff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--indigo);background:#f2f4ff}
+.opt.sel{background:#eef2ff;border-color:var(--indigo);font-weight:600}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.opt.x{background:var(--nobg)!important;border-color:var(--no)!important;color:var(--no)!important;font-weight:700}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;min-width:180px;flex:1;font-family:inherit}
+.fillrow input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.mini{border:0;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--indigo);color:#fff}
+.mini:hover{background:#4338ca}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{font-weight:700}
+
+/* wrong book */
+.witem{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fff}
+.witem .qt{font-size:14px;font-weight:600}
+.witem .meta{font-size:12px;color:var(--sub);margin-top:5px}
+.witem .fb{margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+.empty .big{font-size:40px;color:#c7cbe0;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:#9aa0b5;font-size:12px;padding:24px 0 34px}
+
+@media(max-width:600px){
+  .hd h1{font-size:21px}.card{padding:17px}.wrap{padding:0 14px}
+  .tab{padding:11px 12px;font-size:13px}
+}
+@media print{
+  header,nav,.showcn,.mini,.btn-ghost,#toast,.qbar{display:none!important}
+  body{background:#fff}.wrap{max-width:100%}
+  .section{display:block!important;page-break-before:always}
+  .card{box-shadow:none;border-color:#ccc}
+  .para .cn.hide{display:block}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>新高考一卷 · 英语小作文<small>应用文写作 · 15 分 · 80 词左右 · 三段式＋句型＋模板</small></h1>
+      <div class="tagline">考情速览 → 黄金框架 → 高分句型 → 逻辑连接 → 万能模板 → 教材原型（对接人教版必修一）→ 范文精读 → 练习闯关 → 错题本，一站式搞定。</div>
+    </div>
+    <div class="hd-actions">
+      <div class="ring">
+        <svg width="74" height="74">
+          <circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+          <circle id="ringArc" cx="37" cy="37" r="31" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"/>
+        </svg>
+        <div class="pct"><div id="pctNum">0%</div><span>掌握度</span></div>
+      </div>
+      <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn-ghost" onclick="window.print()">打印/导出</button>
+    </div>
+  </div>
+</header>
+<nav><div class="wrap nav-in" id="nav"></div></nav>
+<main class="wrap">
+  <section class="section on" id="s-overview"></section>
+  <section class="section" id="s-framework"></section>
+  <section class="section" id="s-pattern"></section>
+  <section class="section" id="s-connector"></section>
+  <section class="section" id="s-template"></section>
+  <section class="section" id="s-textbook"></section>
+  <section class="section" id="s-text"></section>
+  <section class="section" id="s-quiz"></section>
+  <section class="section" id="s-wrong"></section>
+</main>
+<div id="toast"></div>
+<footer>依据新高考Ⅰ卷英语应用文写作（15分）题型与评分标准整理 · 交互学习应用</footer>
+<script>
+/* ==================== DATA ==================== */
+const BANDS = [["第五档", "13–15分", "完全完成试题任务，覆盖所有内容要点；语法结构和词汇丰富、基本无误；有效使用连接成分，语体恰当。"], ["第四档", "10–12分", "完成试题任务，覆盖主要内容要点；语法词汇能满足任务、错误较少；应用简单连接成分，语体基本恰当。"], ["第三档", "7–9分", "基本完成任务，漏掉部分内容；语法词汇基本满足，有一些错误但不影响理解；语体欠恰当。"], ["第二档", "4–6分", "未恰当完成任务，漏掉主要内容或写了无关内容；语法结构单调、词汇有限，错误较多，缺乏连接成分。"], ["第一档", "1–3分", "未完成规定任务，漏掉大部分内容；语法词汇贫乏，错误很多，内容不连贯。"]];
+const GOALS = ["知道应用文写作考什么、怎么评分（内容要点／词汇语法／篇章结构／语体恰当）", "掌握“开头—主体—结尾”三段式黄金框架，落笔就有结构", "积累开头句、建议句、原因句、结尾句等高分句型，会替换、会升级", "熟用逻辑连接词，让文章连贯、有层次", "套用 6 大常考体裁模板（邀请／建议／通知／发言稿／报道／申请），考场直接上手"];
+const FRAMEWORK = [{"t": "开头段 · 点明写作目的", "fn": "1–2 句：问候／自我介绍 ＋ 说明为什么写这封信。考官第一眼就要看到你的写作意图。", "ex": "I'm writing to invite you to attend our school's English Speech Contest.", "cn": "我写信是想邀请你参加我校英语演讲比赛。", "tip": "第一句就亮明目的，不要绕弯；常用 I'm writing to… / I'm writing to ask…"}, {"t": "主体段 · 展开所有要点", "fn": "3–5 句：把题目给出的每个要点各写成一句，再补一句细节或理由。要点一个都不能漏，这是内容分的关键。", "ex": "The contest will be held in the school hall at 2 p.m. next Friday. You can share your stories about learning English with us.", "cn": "比赛将于下周五下午2点在校礼堂举行。你可以和我们分享学英语的故事。", "tip": "要点逐个写全 ＋ 各加一点细节；用 First / Besides / What's more 分层。"}, {"t": "结尾段 · 收束与期待", "fn": "1–2 句：表达期待、感谢或请求回复，然后落款 Yours, Li Hua。", "ex": "I would appreciate it if you could come. Looking forward to your early reply.", "cn": "如你能来我将不胜感激，期待你的早回信。", "tip": "万能结尾 I would appreciate it if you could… / Looking forward to your reply."}];
+const PATTERNS = [{"cat": "开头·邀请", "en": "I'm writing to invite you to take part in …", "cn": "我写信是想邀请你参加……", "note": "最稳开头：I'm writing to + 动词原形，直接点明目的。"}, {"cat": "开头·建议", "en": "I'm writing to offer you some suggestions on how to …", "cn": "我写信是想就如何……给你一些建议。", "note": "建议信开头；on 后接名词或 how to do。"}, {"cat": "开头·得知", "en": "Knowing that you are interested in …, I'm writing to …", "cn": "得知你对……感兴趣，我写信想……", "note": "现在分词作状语开头，瞬间提升句子档次。"}, {"cat": "建议句", "en": "It would be a good idea for you to …", "cn": "你做……是个好主意。", "note": "委婉提建议，比 You should 更礼貌。"}, {"cat": "建议句", "en": "Why not …? / How about …?", "cn": "为什么不……？／……怎么样？", "note": "反问式建议，语气自然、得体。"}, {"cat": "建议句", "en": "I suggest that you (should) …", "cn": "我建议你应该……", "note": "suggest 后的宾语从句用 (should) + 动词原形。"}, {"cat": "原因句", "en": "The reason why … is that …", "cn": "……的原因是……", "note": "高级因果句型，替代 because，显层次。"}, {"cat": "原因句", "en": "This is because … / so that …", "cn": "这是因为……／以便……", "note": "把两句并成一句，逻辑更紧。"}, {"cat": "转折句", "en": "However, things are not always what they seem.", "cn": "然而，事情并非总如表面那样。", "note": "However 后加逗号，单独成句表转折。"}, {"cat": "递进句", "en": "What's more, it is a good chance to …", "cn": "而且，这是……的好机会。", "note": "What's more / Besides 引出第二层要点。"}, {"cat": "结尾·期待", "en": "I would appreciate it if you could …", "cn": "如你能……我将不胜感激。", "note": "万能高分结尾；if 从句用一般时。"}, {"cat": "结尾·回复", "en": "Looking forward to your early reply.", "cn": "期待你的早回信。", "note": "书信结尾标配；注意 to 是介词，后接动名词。"}, {"cat": "结尾·祝愿", "en": "I hope my suggestions will be helpful to you.", "cn": "希望我的建议对你有帮助。", "note": "建议信收尾，呼应开头目的。"}, {"cat": "升级·强调", "en": "It is … that / who …", "cn": "正是……（强调句）", "note": "强调句型，把想突出的信息放中间。"}, {"cat": "升级·倒装", "en": "Not only … but also …", "cn": "不但……而且……", "note": "Not only 置于句首时主句要部分倒装。"}, {"cat": "升级·分词", "en": "With the development of …, more and more …", "cn": "随着……的发展，越来越多……", "note": "开头用 with 复合结构，气象更大。"}];
+const CONNECTORS = [["递进", "besides, moreover, what's more, in addition, furthermore", "加第二层要点：Besides, it's a good chance to practice."], ["转折", "however, but, instead, on the contrary", "However 后常加逗号：However, we should not give up."], ["因果", "because, so, therefore, thus, as a result", "Therefore 放句首表结果；because 后接从句。"], ["举例", "for example, for instance, such as", "for example 独立成句；such as 后接名词。"], ["顺序", "first, second, then, finally, to begin with", "主体段分层：First…, Besides…, Finally…"], ["总结", "in a word, in short, all in all, to sum up", "结尾前总结：All in all, it was an unforgettable experience."]];
+const TEMPLATES = [{"name": "邀请信", "scene": "邀请外教／朋友参加活动", "en": "Dear …,\n\nI'm writing to invite you to [活动]. It will be held [时间地点]. There will be [内容]. I believe you will have a good time.\n\nI would appreciate it if you could come. Looking forward to your reply.\n\nYours,\nLi Hua", "note": "三段：邀请目的 → 活动细节 → 期待回复。把 [ ] 里的内容换成题目要点。"}, {"name": "建议信", "scene": "给朋友／交换生提建议", "en": "Dear …,\n\nI'm writing to offer you some suggestions on [问题].\n\nFirst, it would be a good idea to [建议一]. Besides, why not [建议二]? What's more, [建议三].\n\nI hope my suggestions will be helpful.\n\nYours,\nLi Hua", "note": "主体用 First / Besides / What's more 排三条建议，每条后面补一点理由。"}, {"name": "通知", "scene": "告知活动安排（口头／书面通知）", "en": "Notice\n\nA [活动] will be held [时间地点]. All [参加对象] are welcome. Please [注意事项]. Don't be late.\n\n[发布单位]\n[日期]", "note": "通知要有标题 Notice；正文讲清 what / when / where / who；结尾写发布单位和日期，一般不写称呼落款。"}, {"name": "发言稿", "scene": "欢迎辞／倡议书／演讲稿", "en": "Dear friends,\n\nI'm honoured to speak here. Today I'd like to talk about [主题].\n\nFirst, [要点一]. What's more, [要点二].\n\nThat's all. Thank you for listening!", "note": "开头有称呼，结尾有 That's all. Thank you!；语体偏口语但要得体。"}, {"name": "报道", "scene": "报道校园活动（校报／新闻）", "en": "[标题]\n\nLast [时间], a [活动] was held in [地点]. [参加者] took part in it.\n\nDuring the activity, people [具体过程]. It was not only [意义一] but also [意义二].\n\nAll in all, it was a meaningful experience.", "note": "报道用过去时；标题＋导语＋过程＋意义；多用被动语态更客观。"}, {"name": "申请信", "scene": "申请职位／机会／会员", "en": "Dear Sir or Madam,\n\nI'm writing to apply for [职位／机会]. I think I am qualified for it.\n\nFirst, [优势一]. Besides, [优势二]. I would appreciate it if you could consider my application.\n\nYours sincerely,\nLi Hua", "note": "正式语体；开头 apply for，主体列两条优势，结尾请求考虑申请。"}];
+const MODELS = [{"title": "范文一 · 邀请外教参加英语演讲比赛（邀请信）", "lead": "典型邀请信，三段式完整，注意时间地点要点写全。", "paras": [{"en": "Dear Ms. Smith,", "cn": "亲爱的史密斯老师：", "note": "称呼：Dear + 姓氏，后加逗号。"}, {"en": "I'm writing to invite you to be a judge for our school's English Speech Contest.", "cn": "我写信是想邀请您担任我校英语演讲比赛的评委。", "note": "开头一句点明目的：invite you to be…"}, {"en": "The contest will be held in the school hall at 2 p.m. next Friday. Twenty students will share their stories about learning English. As an experienced teacher, you can give us some valuable advice.", "cn": "比赛将于下周五下午2点在校礼堂举行。二十名学生将分享他们学英语的故事。作为经验丰富的老师，您可以给我们一些宝贵的建议。", "note": "主体覆盖时间、地点、内容、邀请理由四个要点；As an experienced teacher 是加分细节。"}, {"en": "I would appreciate it if you could come. Looking forward to your early reply.", "cn": "如您能来我将不胜感激，期待您的早回信。", "note": "高分结尾句型＋期待回复。"}, {"en": "Yours sincerely,\nLi Hua", "cn": "您真诚的，\n李华", "note": "落款固定 Li Hua，不要写真名。"}]}, {"title": "范文二 · 给交换生提建议（建议信）", "lead": "建议信高频话题，三条建议用连接词分层，理由简洁。", "paras": [{"en": "Dear Chris,", "cn": "亲爱的克里斯：", "note": "朋友间用 Dear + 名字即可。"}, {"en": "Knowing that you have difficulty making friends here, I'm writing to offer you some suggestions.", "cn": "得知你在这里交友有困难，我写信想给你一些建议。", "note": "Knowing that… 分词开头，比 I know that 高级。"}, {"en": "First, it would be a good idea to join a school club, where you can meet people with similar interests. Besides, why not take part in group activities? In this way, you can communicate with others more naturally.", "cn": "首先，参加学校社团是个好主意，在那里你能遇到志趣相投的人。此外，为什么不参加集体活动呢？这样你能更自然地与人交流。", "note": "First / Besides 分层；where 引导定语从句是语法亮点。"}, {"en": "I hope my suggestions will be helpful to you.", "cn": "希望我的建议对你有帮助。", "note": "建议信标准收尾。"}, {"en": "Yours,\nLi Hua", "cn": "你的，\n李华", "note": "落款 Yours, Li Hua 是默认格式。"}]}];
+const TEXTBOOK = [{"unit": "Welcome Unit", "genre": "个人档案 / 自我介绍", "title": "Write a student profile", "source": "教材 p.9 Reading for Writing", "outline": ["姓名、年龄、国籍等基本信息", "性格与爱好", "未来的学习目标和计划"], "model": "Hi! My name is Zhang Yuchen. I'm a senior high school student from Beijing. I'm an outgoing person and I love sports, especially playing basketball. I also enjoy reading in my free time. My favourite subject is English because I hope to travel around the world one day. I'm looking forward to making new friends here!", "bridge": "自我介绍是很多应用文的开头素材。高考写信常要一句“我是谁、为什么写”，课本的个人档案就是练这句的基本功。", "tip": "把档案里的爱好、目标两句背熟，写邀请信、申请信时可直接迁移。"}, {"unit": "Unit 1 Teenage Life", "genre": "建议信（最典型的小作文）", "title": "Write a letter of advice", "source": "教材 p.21 Reading for Writing", "outline": ["写日期、称呼（Dear …）", "点明你知道对方的问题（You wrote that …）", "表示理解对方的感受（I understand how you feel）", "给出建议并说明理由（I think … because …）", "表达对建议效果的信心 + 落款（I am sure … / All the best, …）"], "model": "Dear Worried Friend,\nYou wrote that you are very worried about your friend, Chen Lei. I understand quite well that you are anxious and feel terrible. You think that your friend plays computer games too often and spends too much time online.\nI recommend that you talk to your friend about his behaviour. It is not unusual for teenagers of your generation to be attracted to computer games and the online world. But spending too much time online is unhealthy and makes it very difficult to focus on other things in life. I think you should encourage your friend to try new hobbies. Why not discuss the problem together? I am sure he will listen to you, since you are his good friend.\nAll the best,\nSusan Luo", "bridge": "这就是高考“建议信”的标准骨架：知问题→表理解→给建议+理由→表信心。高考只是把“网瘾”换成“学英语的困难”“选科困惑”等新情境，框架完全通用。课本里 I recommend that … / Why not …? / I am sure … 三句可直接搬。", "tip": "课本提纲六步（日期称呼→知问题→表理解→建议→理由→落款）就是建议信模板，和本应用“万能模板”页对照着记。"}, {"unit": "Unit 2 Travelling Around", "genre": "告知信 / 旅行计划（邮件体）", "title": "Write to a friend about a travel plan", "source": "教材 p.31 Reading for Writing", "outline": ["点明旅行的主要目的（main purpose）", "其他安排（other plans）", "交通方式（transport）", "收束与期待回信（final thoughts）"], "model": "Dear Xiao Li,\nMy time here in China is going well. I love my new school and classmates. Over the October holiday, my parents and I are planning to go to Xi'an to see the Terracotta Army. I've heard that it is an amazing sight, and I can't wait to go.\nWe're also planning to visit several other places in Xi'an. My dad and I are both looking forward to going to the Shaanxi History Museum. We're also going to the Xi'an City Wall and a few other famous sights.\nWe're taking the train, leaving the day before the October holiday begins.\nI guess that's all for now! I'll write again soon and send photos! Hope to hear from you soon.\nYour friend, Richard", "bridge": "高考常考“告知外国朋友假期安排／活动计划”，正是这一套：目的＋安排＋交通＋期待回信。课本还示范了用现在进行时表将来（are planning to / we're taking the train），写出来比 will 更地道。", "tip": "邮件要有 To / Subject 等格式意识；结尾 Hope to hear from you soon 是高频收束句。"}, {"unit": "Unit 5 Languages Around the World", "genre": "博客 / 观点建议类", "title": "Write a blog about English study", "source": "教材 p.67 Reading for Writing", "outline": ["清楚描述问题（Describe the problem clearly）", "给出一两条解决办法（Write one or two ideas on how to solve it）", "每句都紧扣主旨（Each sentence relates to the main idea）"], "model": "Hi! I've been studying English since primary school. I used to get high marks in English, but now I'm having a lot of trouble with my listening. When I listen to native English speakers talking in a video, I can catch only a few words. Any advice?\nListening to English radio programmes helps me get used to how fast native speakers talk. I also repeat what I hear to help myself experience the feeling of the language. Sometimes I even record my voice to compare my pronunciation with the radio host's! This worked for me.", "bridge": "高考“建议信／征文”里常要“描述问题＋给方法”，课本博客的写法可以直接用：先说清困难（I have trouble with …），再给一两条建议（Listening to … helps … / This worked for me）。", "tip": "记两个万能句：My biggest problem is …；This worked for me. 描述问题与给建议都能用。"}];
+const TEXTBOOK_LEAD = "新高考小作文不是凭空冒出来的——人教版《英语》必修一（2019 新课标）每个单元的 Reading for Writing 就是它的“课本原型”。下面三个单元的写作任务，原文与提纲都来自课本：把课本练熟，高考小作文就是换了个情境的同一套写法。";
+const MISTAKES = ["漏要点：题目给的每一点都要写，宁可每点一句也别漏——内容分是硬指标。", "词数失控：要求 80 词左右，写到 60 词以下要点多半没铺开；超过 100 词容易多错。", "开头绕弯：I am Li Hua. I am a student… 说了半天没说目的；第一句就写 I'm writing to…。", "时态混乱：叙事用过去时、安排用将来时、常态用一般现在时，一篇文章里要一致。", "语体不当：给朋友写信过分正式（如 Dear Sir or Madam），或给官方写信太口语，都会扣语体分。", "落款写真名：一律用 Li Hua，写自己真实姓名可能被判违规。", "连接词堆砌：一股脑 Many links 反而生硬，2–3 个用对地方即可。", "拼写与标点硬伤：writing / appreciate / advice（不可数）高频拼错；句首大写、句末句号别忘。"];
+const QUIZ = [{"id": 1, "mod": "考情速览", "type": "choice", "q": "新高考Ⅰ卷英语写作第一节（应用文写作）的分值是？", "opts": ["10分", "15分", "20分", "25分"], "ans": "15分"}, {"id": 2, "mod": "考情速览", "type": "choice", "q": "应用文写作一般要求多少词左右？", "opts": ["40词", "60词", "80词", "150词"], "ans": "80词"}, {"id": 3, "mod": "考情速览", "type": "judge", "q": "应用文写作评分只看语法对不对，内容要点漏掉不扣分。", "ans": "错", "opts": ["对", "错"]}, {"id": 4, "mod": "考情速览", "type": "choice", "q": "下列哪一项不属于应用文写作常考体裁？", "opts": ["邀请信", "建议信", "读后续写", "通知"], "ans": "读后续写"}, {"id": 5, "mod": "黄金框架", "type": "choice", "q": "应用文开头段最主要的作用是？", "opts": ["详细描述过程", "点明写作目的", "列举所有数据", "表达复杂情感"], "ans": "点明写作目的"}, {"id": 6, "mod": "黄金框架", "type": "fill", "q": "三段式框架的正确顺序是：开头段、主体段、______段。（只填两字）", "ans": "结尾", "accept": ["结尾"]}, {"id": 7, "mod": "黄金框架", "type": "judge", "q": "主体段里题目给出的要点可以只挑一两个重点写，其余省略也没关系。", "ans": "错", "opts": ["对", "错"]}, {"id": 8, "mod": "黄金框架", "type": "choice", "q": "书信类应用文结尾落款，正确写法是？", "opts": ["你的真实姓名", "Yours, Li Hua", "写完整家庭住址", "不需要落款"], "ans": "Yours, Li Hua"}, {"id": 9, "mod": "高分句型", "type": "fill", "q": "补全开头句：I'm writing to ______ you to attend the contest.（只填一个单词）", "ans": "invite", "accept": ["invite"]}, {"id": 10, "mod": "高分句型", "type": "choice", "q": "“I would appreciate it if you could …”属于哪类功能句？", "opts": ["开头·邀请", "原因句", "结尾·请求", "递进句"], "ans": "结尾·请求"}, {"id": 11, "mod": "高分句型", "type": "judge", "q": "“It would be a good idea to …”比“You must …”更适合用来提建议，语气更委婉。", "ans": "对", "opts": ["对", "错"]}, {"id": 12, "mod": "高分句型", "type": "choice", "q": "补全高级开头句：“______ you are interested in it, I'm writing to invite you.”（分词作状语）", "opts": ["Know", "Knowing", "Known", "To know"], "ans": "Knowing"}, {"id": 13, "mod": "高分句型", "type": "fill", "q": "补全高分结尾：______ forward to your early reply.（只填一个单词）", "ans": "Looking", "accept": ["Looking", "looking"]}, {"id": 14, "mod": "高分句型", "type": "choice", "q": "“The reason why … is that …”用来表达什么关系？", "opts": ["转折", "因果", "举例", "递进"], "ans": "因果"}, {"id": 15, "mod": "逻辑连接", "type": "choice", "q": "下列哪一组都是表示递进的连接词？", "opts": ["however, but", "besides, what's more", "because, so", "in short, all in all"], "ans": "besides, what's more"}, {"id": 16, "mod": "逻辑连接", "type": "choice", "q": "“______, we should not give up.” 句首表转折，后面常加逗号，应填？", "opts": ["Therefore", "However", "Besides", "Moreover"], "ans": "However"}, {"id": 17, "mod": "逻辑连接", "type": "judge", "q": "一篇文章里连接词用得越多越好，堆得满满的就能拿高分。", "ans": "错", "opts": ["对", "错"]}, {"id": 18, "mod": "逻辑连接", "type": "fill", "q": "表示总结的短语：in a word, in short, all in ______.（只填一个单词）", "ans": "all", "accept": ["all"]}, {"id": 19, "mod": "万能模板", "type": "choice", "q": "通知（Notice）类写作，正文结尾通常要写的是？", "opts": ["Yours, Li Hua", "发布单位和日期", "Looking forward to you", "Dear friends"], "ans": "发布单位和日期"}, {"id": 20, "mod": "万能模板", "type": "choice", "q": "报道类文章叙述已发生的活动时，主要时态是？", "opts": ["一般现在时", "现在进行时", "一般过去时", "过去进行时"], "ans": "一般过去时"}, {"id": 21, "mod": "万能模板", "type": "judge", "q": "发言稿开头可以有称呼，结尾常有 “That's all. Thank you!”。", "ans": "对", "opts": ["对", "错"]}, {"id": 22, "mod": "万能模板", "type": "fill", "q": "申请信开头常用 “I'm writing to ______ for this position.”（只填一个单词）", "ans": "apply", "accept": ["apply"]}, {"id": 23, "mod": "范文精读", "type": "choice", "q": "范文一中，作者邀请史密斯老师担任什么角色？", "opts": ["主持人", "评委", "翻译", "记者"], "ans": "评委"}, {"id": 24, "mod": "范文精读", "type": "choice", "q": "范文二中，作者给 Chris 的第一条建议是？", "opts": ["多做运动", "加入学校社团", "每天写日记", "早睡早起"], "ans": "加入学校社团"}, {"id": 25, "mod": "范文精读", "type": "judge", "q": "两篇范文的落款都使用了 Li Hua，而不是作者真实姓名。", "ans": "对", "opts": ["对", "错"]}, {"id": 26, "mod": "易错辨析", "type": "judge", "q": " advice 是不可数名词，不能写成 advices。", "ans": "对", "opts": ["对", "错"]}, {"id": 27, "mod": "易错辨析", "type": "choice", "q": "给官方（如 Sir or Madam）写信，结尾落款更得体的是？", "opts": ["Yours sincerely, Li Hua", "Love, Li Hua", "Bye, Li Hua", "No name"], "ans": "Yours sincerely, Li Hua"}, {"id": 28, "mod": "易错辨析", "type": "judge", "q": "为了显得高级，可以一篇小作文里堆十几个连接词，越多越好。", "ans": "错", "opts": ["对", "错"]}, {"id": 29, "mod": "易错辨析", "type": "fill", "q": "补全单词：I would apprec______ it if you could help me.（只填单词后缀，共3个字母）", "ans": "iate", "accept": ["iate"]}, {"id": 30, "mod": "易错辨析", "type": "choice", "q": "关于词数，下列做法最合适的是？", "opts": ["越少越好，写得短显得精炼", "越多越好，写满一页纸", "按题目要求写 80 词左右", "完全不用管词数"], "ans": "按题目要求写 80 词左右"}];
+const OVERVIEW_LEAD = "新高考Ⅰ卷英语写作分两节：第一节应用文写作（15分，80词左右），第二节读后续写（25分）。本应用专攻第一节——用三段式框架＋高分句型＋常考体裁模板，把 15 分稳稳拿到 12 分以上。";
+const QUOTE = "Reading makes a full man, conference a ready man, and writing an exact man.";
+const QUOTE_BY = "Francis Bacon";
+const QUOTE_CN = "读书使人充实，讨论使人机智，写作使人精确。——弗朗西斯·培根";
+/* ==================== STATE ==================== */
+const KEY="gk1_essay_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(!state.wrong)state.wrong={};       // {qid:{count,ts}}
+if(!state.answered)state.answered={};  // {qid: true/false}
+if(!state.flipped)state.flipped={};    // {wordIdx:true}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshBadge();refreshRing();}
+
+const SECTIONS=[
+  {id:"overview",name:"考情速览"},{id:"framework",name:"黄金框架"},{id:"pattern",name:"高分句型"},
+  {id:"connector",name:"逻辑连接"},{id:"template",name:"万能模板"},{id:"textbook",name:"教材原型"},{id:"text",name:"范文精读"},
+  {id:"quiz",name:"练习闯关"},{id:"wrong",name:"错题本"}
+];
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900);}
+
+/* ==================== NAV ==================== */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=SECTIONS.map((s,i)=>`<div class="tab ${i===0?'on':''}" data-id="${s.id}" onclick="go('${s.id}')">${s.name}${s.id==='wrong'?'<span class="badge" id="badge" style="display:none">0</span>':''}</div>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="wrong")renderWrong();
+}
+function refreshBadge(){
+  const b=document.getElementById("badge");if(!b)return;
+  const n=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  b.style.display=n?"flex":"none";b.textContent=n;
+}
+function refreshRing(){
+  const total=QUIZ.length;
+  const done=Object.keys(state.answered).length;
+  const right=Object.values(state.answered).filter(Boolean).length;
+  const flip=Object.keys(state.flipped).length;
+  const pct=Math.round((right*0.7+Math.min(flip,PATTERNS.length)*0.3)/(total*0.7+PATTERNS.length*0.3)*100);
+  document.getElementById("pctNum").textContent=pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset=195-195*pct/100;
+}
+
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(){
+  const mods=[...new Set(QUIZ.map(q=>q.mod))];
+  let html=`
+  <div class="card">
+    <div class="qbar">
+      <div><h2 style="display:inline"><span class="bar" style="display:inline-block;vertical-align:middle"></span> 练习闯关</h2></div>
+      <div class="qstat">已答 <b id="qDone">0</b> / ${QUIZ.length} 题 · 正确 <b id="qRight">0</b> 题 · 错题本 <b id="qWrong">0</b> 题</div>
+    </div>
+    <p class="lead">共 ${QUIZ.length} 题，含选择、填空、判断。填空答案都很短（多为单词或短语）；做错的题会自动进错题本。</p>
+  </div>`;
+  mods.forEach(m=>{
+    html+=`<div class="mod"><span class="mk">${m}</span></div>`;
+    QUIZ.filter(q=>q.mod===m).forEach(q=>{html+=qHtml(q);});
+  });
+  document.getElementById("s-quiz").innerHTML=html;
+  updateQuizStat();
+}
+function qHtml(q){
+  let body="";
+  if(q.type==="choice"||q.type==="judge"){
+    body=`<div class="opts">${q.opts.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.replace(/"/g,'&quot;')}" onclick="pick(this,${q.id})">${o}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="fillrow"><input type="text" id="in${q.id}" placeholder="在此输入答案" onkeydown="if(event.key==='Enter')submitFill(${q.id})"><button class="mini" onclick="submitFill(${q.id})">确定</button></div>`;
+  }
+  return `<div class="q" id="q${q.id}"><div class="qt"><span class="no">${q.id}</span>${q.q}</div>${body}<div class="fb" id="fb${q.id}"></div></div>`;
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s，。！？、；：""''（）]/g,"").replace(/[，,]$/,"");}
+function judge(qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=q.type==="fill"?(q.accept||[q.ans]).some(a=>norm(a)===norm(val)):norm(val)===norm(q.ans);
+  state.answered[qid]=ok;
+  if(!ok){state.wrong[qid]={count:(state.wrong[qid]?state.wrong[qid].count:0)+1,ts:Date.now()};}
+  else{delete state.wrong[qid];}
+  save();
+  const box=document.getElementById("q"+qid);box.classList.remove("right","wrong");box.classList.add(ok?"right":"wrong");
+  const fb=document.getElementById("fb"+qid);
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=ok?"回答正确！":`正确答案：<span class="ans">${q.ans}</span>${q.type==="fill"?'（你的答案：'+val+'）':''}`;
+  updateQuizStat();
+  return ok;
+}
+function pick(btn,qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  q.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");
+  q.dataset.done="1";
+  judge(qid,btn.dataset.v);
+  // 标记正确选项
+  const quiz=QUIZ.find(x=>x.id===qid);
+  q.querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.v)===norm(quiz.ans))b.classList.add("c");else if(b===btn)b.classList.add("x");});
+}
+function submitFill(qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  const inp=document.getElementById("in"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  q.dataset.done="1";inp.disabled=true;
+  judge(qid,v);
+}
+function updateQuizStat(){
+  const d=Object.keys(state.answered).length;
+  const r=Object.values(state.answered).filter(Boolean).length;
+  const w=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  const a=document.getElementById("qDone"),b=document.getElementById("qRight"),c=document.getElementById("qWrong");
+  if(a)a.textContent=d;if(b)b.textContent=r;if(c)c.textContent=w;
+}
+
+/* ==================== WRONG BOOK ==================== */
+function renderWrong(){
+  const ids=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).map(Number);
+  const el=document.getElementById("s-wrong");
+  if(!ids.length){el.innerHTML=`<div class="card"><div class="empty"><div class="big">◎</div>错题本还是空的，先去做练习闯关吧。</div></div>`;return;}
+  el.innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>错题本（${ids.length} 题）</h2>
+    <p class="lead">这些题之前做错了。重做正确后会自动从错题本移出。答错次数越多，越要重点复习。</p>
+    ${ids.map(id=>{
+      const q=QUIZ.find(x=>x.id===id);
+      let input="";
+      if(q.type==="choice"||q.type==="judge"){
+        input=`<div class="opts">${q.opts.map(o=>`<button class="opt" onclick="redoPick(this,${q.id},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div>`;
+      }else{
+        input=`<div class="fillrow"><input type="text" id="rw${q.id}" placeholder="输入答案"><button class="mini" onclick="redoFill(${q.id})">确定</button></div>`;
+      }
+      return `<div class="witem" id="w${q.id}"><div class="qt"><span class="chip r">错 ${state.wrong[id].count} 次</span> ${q.q}</div><div class="meta">模块：${q.mod}</div>${input}<div class="fb" id="wfb${q.id}"></div></div>`;
+    }).join("")}
+  </div>`;
+}
+function redoPick(btn,qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=norm(val)===norm(q.ans);
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+function redoFill(qid){
+  const inp=document.getElementById("rw"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=(q.accept||[q.ans]).some(a=>norm(a)===norm(v));
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+
+
+
+/* ==================== RENDER SECTIONS ==================== */
+function renderOverview(){
+  document.getElementById("s-overview").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>新高考Ⅰ卷 · 应用文写作是什么</h2>
+    <p class="lead">${OVERVIEW_LEAD}</p>
+    <div class="quote">“${QUOTE}” — ${QUOTE_BY}<br>${QUOTE_CN}</div>
+    <h3>本应用要带你做到</h3>
+    <div class="grid2">
+      ${GOALS.map((g,i)=>`<div class="goal"><div class="n">GOAL 0${i+1}</div><p>${g}</p></div>`).join("")}
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>评分五档（15 分制）</h2>
+    <p class="lead">知道评分维度，才知道力气往哪使：内容要点覆盖、词汇语法准确、篇章结构连贯、语体恰当。</p>
+    <table><thead><tr><th style="width:14%">档次</th><th style="width:14%">分数</th><th>评分要求</th></tr></thead><tbody>
+      ${BANDS.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td class="muted">${b[2]}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar">提分优先级：① 写全要点 ② 结构清楚（三段式）③ 少犯语法错 ④ 用 2–3 个高级句型和连接词。</div>
+  </div>`;
+}
+function renderFramework(){
+  document.getElementById("s-framework").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>三段式黄金框架</h2>
+    <p class="lead">80 词的小作文最稳的结构就是三段：开头点目的、主体铺要点、结尾表期待。点击每段可展开看示例。</p>
+    ${FRAMEWORK.map((f,i)=>`<div class="gram">
+      <div class="t" style="cursor:pointer" onclick="toggleFw(${i})">${f.t} <span class="muted" style="font-weight:400;font-size:13px">（点击展开／收起）</span></div>
+      <div class="d" id="fw${i}" style="display:${i===0?'block':'none'}">${f.fn}
+        <div class="pattern" style="margin-top:10px"><div class="sen en">${f.ex}</div><div class="cn">${f.cn}</div></div>
+        <div class="tipbar">${f.tip}</div>
+      </div></div>`).join("")}
+  </div>`;
+}
+function toggleFw(i){const el=document.getElementById("fw"+i);el.style.display=el.style.display==="none"?"block":"none";}
+function renderPattern(){
+  const cards=PATTERNS.map((p,i)=>`
+    <div class="vcard ${state.flipped[i]?'flip':''}" onclick="flipP(${i})" style="height:132px">
+      <div class="vinner">
+        <div class="vface vfront"><div class="pos">${p.cat}</div><div class="w en" style="font-size:16px;line-height:1.4;padding:0 6px">${p.en}</div><div class="hint">点击翻面看中文和用法 ↻</div></div>
+        <div class="vface vback"><div class="cn" style="font-size:15px">${p.cn}</div><div class="fm" style="padding:6px">${p.note}</div></div>
+      </div>
+    </div>`).join("");
+  document.getElementById("s-pattern").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>高分句型库（${PATTERNS.length} 句）</h2>
+    <p class="lead">按功能分类，点击卡片翻面看中文含义和使用要点。开头、建议、原因、结尾各备几句，考场上按类别取用。</p>
+    <div class="vgrid">${cards}</div>
+  </div>`;
+}
+function flipP(i){state.flipped[i]=!state.flipped[i];save();const el=document.querySelectorAll(".vcard")[i];if(el)el.classList.toggle("flip",state.flipped[i]);}
+function renderConnector(){
+  document.getElementById("s-connector").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>逻辑连接词</h2>
+    <p class="lead">连接词让句子之间有“关系”。每类记 2–3 个就够用，关键是放对位置。</p>
+    <table><thead><tr><th style="width:12%">类别</th><th style="width:38%">常用词</th><th>用法示例</th></tr></thead><tbody>
+      ${CONNECTORS.map(c=>`<tr><td><span class="chip">${c[0]}</span></td><td class="en">${c[1]}</td><td class="muted en">${c[2]}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar">口诀：加要点用 besides / what's more，转转折用 however，讲因果用 therefore / so，收尾用 all in all。</div>
+  </div>`;
+}
+function renderTemplate(){
+  const tabs=TEMPLATES.map((t,i)=>`<div class="tab ${i===0?'on':''}" data-i="${i}" onclick="showTpl(${i})">${t.name}</div>`).join("");
+  document.getElementById("s-template").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>六大常考体裁模板</h2>
+    <p class="lead">点选体裁查看模板。把 [ ] 里的内容替换成题目给的要点，就是一篇结构完整的作文。</p>
+    <nav><div class="nav-in" id="tplTabs" style="border-radius:10px">${tabs}</div></nav>
+    <div id="tplBody" style="margin-top:16px"></div>
+  </div>`;
+  showTpl(0);
+}
+function showTpl(i){
+  document.querySelectorAll("#tplTabs .tab").forEach(t=>t.classList.toggle("on",t.dataset.i==i));
+  const t=TEMPLATES[i];
+  document.getElementById("tplBody").innerHTML=`
+    <div class="chip o">适用场景：${t.scene}</div>
+    <div class="letter en" style="white-space:pre-line;margin-top:12px">${t.en}</div>
+    <div class="tipbar">${t.note}</div>`;
+}
+function renderTextbook(){
+  document.getElementById("s-textbook").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>课本里的“小作文原型”</h2>
+    <p class="lead">${TEXTBOOK_LEAD}</p>
+    ${TEXTBOOK.map((t,i)=>`<div class="gram" style="margin-bottom:16px">
+      <div class="t" style="cursor:pointer" onclick="toggleTb(${i})">${t.unit} · ${t.title} <span class="chip o">${t.genre}</span> <span class="muted" style="font-weight:400;font-size:13px">（点击展开／收起）</span></div>
+      <div class="d" id="tb${i}" style="display:none">
+        <div class="meta">${t.source}</div>
+        <h3>课本写作提纲</h3>
+        ${t.outline.map((o,j)=>`<div style="font-size:14px;padding:3px 0"><span class="chip">${j+1}</span>${o}</div>`).join("")}
+        <h3>课本范文（原文节选）</h3>
+        <div class="letter en" style="white-space:pre-line">${t.model}</div>
+        <div class="tipbar"><b>迁移到高考：</b>${t.bridge}</div>
+        <div class="tipbar"><b>背诵提示：</b>${t.tip}</div>
+      </div>
+    </div>`).join("")}
+  </div>`;
+}
+function toggleTb(i){const el=document.getElementById("tb"+i);el.style.display=el.style.display==="none"?"block":"none";}
+function renderText(){
+  document.getElementById("s-text").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>范文精读</h2>
+    <p class="lead">逐句中英对照，右侧批注点出得分点。先自己写一遍，再对照范文找差距。</p>
+    ${MODELS.map((m,mi)=>`<div class="gram" style="margin-bottom:18px">
+      <div class="t">${m.title}</div><div class="d">${m.lead}</div>
+      ${m.paras.map((p,i)=>`<div class="para">
+        <div class="en"><span class="idx">${i+1}</span>${p.en.replace(/\n/g,"<br>")}</div>
+        <div class="cn">${p.cn.replace(/\n/g,"<br>")}</div>
+        <div class="tipbar" style="margin:4px 0 0">批注：${p.note}</div>
+      </div>`).join("")}
+    </div>`).join("")}
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>考前必看 · 易错点清单</h2>
+    ${MISTAKES.map((m,i)=>`<div style="font-size:14px;padding:5px 0"><span class="chip o">${i+1}</span>${m}</div>`).join("")}
+  </div>`;
+}
+/* ==================== RESET ==================== */
+function resetAll(){
+  if(!confirm("确定要清空所有学习进度、答题记录和错题本吗？此操作不可恢复。"))return;
+  state={wrong:{},answered:{},flipped:{}};save();
+  renderPattern();renderQuiz();renderWrong();updateQuizStat();
+  toast("进度已重置");
+}
+/* ==================== INIT ==================== */
+buildNav();
+renderOverview();renderFramework();renderPattern();renderConnector();renderTemplate();renderTextbook();renderText();renderQuiz();
+refreshBadge();refreshRing();
+
+</script>
+</body>
+</html>
